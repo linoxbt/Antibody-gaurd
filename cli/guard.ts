@@ -138,6 +138,7 @@ const HELP = `guard ${VERSION}: the Antibody Guard command line (testnets)
 Options: --chain baseSepolia|sepolia (default baseSepolia), --vault <address>, --json
 Keys: GUARD_OWNER_KEY / GUARD_AGENT_KEY, or ~/.antibody-guard/{owner,agent}.key. Testnets only.`;
 
+if (flags.version || argv[0] === '-v') pos.unshift('version'); // guard --version, guard -v
 const [cmd, sub, ...rest] = pos;
 switch (cmd) {
   case undefined: case 'help': case '--help':
