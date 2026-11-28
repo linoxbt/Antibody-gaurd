@@ -46,6 +46,10 @@ function decode(log: Log): { name: string; args: Record<string, string> } | null
   return null;
 }
 
+/** Live decisions kept in memory and served whole: attacker pages and the API derive "caught by" from them,
+ *  so a busy hour (each new contract is immunized with every lesson) must not push older decisions out. */
+const MAX_LOOPS = 300;
+
 export class Indexer {
   readonly d = deployment();
   readonly events: Event[] = [];
@@ -142,7 +146,7 @@ export class Indexer {
     const loop: Loop = { rule, subject, destChain: dest, vault: (e.args.vault as Hex) ?? null, origin: { chain: null, tx: originTx, ts: null }, reactive: { tx: e.tx, ts: e.ts }, callback: { tx: null, ts: null }, seconds: null, source: 'live' };
     this.loops.push(loop);
     this.pending.push(loop);
-    if (this.loops.length > 200) this.loops.splice(0, this.loops.length - 200);
+    if (this.loops.length > MAX_LOOPS) this.loops.splice(0, this.loops.length - MAX_LOOPS);
   }
 
   /** Fill in each new loop's origin (any chain) and callback (the vault event in a transaction to the proxy). */
@@ -244,6 +248,6 @@ export class Indexer {
     const seen = new Set(this.loops.map((l) => `${l.reactive.tx}:${l.destChain}`));
     const older = recorded.filter((l: any) => !seen.has(`${l.reactive.tx}:${l.destChain}`));
     const catchingUp = Object.entries(this.last).some(([, b]) => b === undefined);
-    return { ...this.state, catchingUp, live: this.loops.slice(-40).reverse(), recorded: older.reverse(), events: this.events.slice(-60).reverse().map(explain), explorers: Object.fromEntries(Object.entries(NETWORKS).map(([k, n]) => [k, n.explorer])) };
+    return { ...this.state, catchingUp, live: [...this.loops].reverse(), recorded: older.reverse(), events: this.events.slice(-60).reverse().map(explain), explorers: Object.fromEntries(Object.entries(NETWORKS).map(([k, n]) => [k, n.explorer])) };
   }
 }
