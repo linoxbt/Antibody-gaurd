@@ -526,7 +526,7 @@ public, and holds none.
 | Service | Host | URL |
 |---|---|---|
 | Site and console | Netlify, built from `main` | https://antibody-guard-reactive.netlify.app |
-| Guard service | Railway (`Dockerfile`) | https://antibody-guard-production.up.railway.app |
+| Guard service | Railway (`Dockerfile`) | https://antibody-guard-production.up.railway.app/api/v1/status |
 | GuardReactive | Reactive Lasna | [`0x4d15…8440`](https://lasna.reactscan.net/address/0x4d15b3af1a723d158f63f61002577e9a8b998440) |
 
 - **CI** compiles the contracts, runs the Solidity tests and the typecheck,
