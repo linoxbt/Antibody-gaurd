@@ -54,7 +54,7 @@ export default {
       el(
         'section',
         { class: 'stat-row' },
-        stat('Caught by', x.caught ? ruleName(x.caught.rule) : 'Learned elsewhere', x.caught ? `on ${chainName(x.caught.destChain)}` : 'before the indexing window'),
+        stat('Caught by', x.caught ? ruleName(x.caught.rule) : 'Learned elsewhere', x.caught ? `on ${chainName(x.caught.destChain)}` : x.seen.length ? 'quarantined on another vault or memory, then spread' : 'before the indexing window'),
         stat('Blocked on', `${blocked} of ${vaults.length}`, 'vaults and memories, read from each chain just now'),
         stat('Spread', x.median !== null ? secs(x.median) : '—', 'median, origin to callback'),
       ),
