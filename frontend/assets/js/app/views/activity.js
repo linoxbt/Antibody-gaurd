@@ -15,8 +15,11 @@ function ago(iso) {
   return s < 60 ? `${s}s ago` : s < 3600 ? `${Math.round(s / 60)}m ago` : s < 86400 ? `${Math.round(s / 3600)}h ago` : new Date(iso).toLocaleDateString();
 }
 
+const isAddr = (x) => typeof x === 'string' && /^0x[0-9a-fA-F]{40}$/.test(x);
+/** What a call asked about. A call that failed on malformed input names no address, so it shows "invalid input". */
 function subjectEl(s, sub) {
   if (!sub) return null;
+  if (!isAddr(sub.address)) return el('span', { class: 'muted' }, 'invalid input');
   if (sub.kind === 'address') return el('a', { href: `/app/attackers/${sub.address}`, 'data-nav': '', class: 'mono' }, shortAddr(sub.address));
   if (sub.kind === 'memory') return el('span', {}, 'memory ', el('a', { href: '/app/memory', 'data-nav': '', class: 'mono' }, shortAddr(sub.address)), sub.id ? ` #${sub.id}` : '', sub.source ? el('span', {}, ' · source ', el('a', { href: `/app/attackers/${sub.source}`, 'data-nav': '', class: 'mono' }, shortAddr(sub.source))) : null);
   return el('span', {}, chainName(sub.chain), ' ', el('span', { class: 'mono' }, shortAddr(sub.address)));
