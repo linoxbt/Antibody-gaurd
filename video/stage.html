@@ -201,7 +201,7 @@ svg.wires { position: absolute; left: 0; top: 0; overflow: visible; }
       <span class="chip glass" id="x-no1" style="font-size:26px"><span class="bad">✕</span>No keeper</span>
       <span class="chip glass" id="x-no2" style="font-size:26px"><span class="bad">✕</span>No human in the loop</span>
     </div>
-    <div class="node" id="x-atk" style="left:1470px;top:40px;width:240px;text-align:center;border-color:var(--bad);border-style:dashed;color:#ffd5dd">attacker<small style="color:#ff8aa0">0x…e2e0bad1119</small></div>
+    <div class="node" id="x-atk" style="left:1470px;top:60px;margin-left:0;width:240px;text-align:center;border-color:var(--bad);border-style:dashed;color:#ffd5dd">attacker<small style="color:#ff8aa0">never seen · 0x…dD762</small></div>
   </section>
 
   <!-- 5 ATTACK -->
@@ -209,8 +209,56 @@ svg.wires { position: absolute; left: 0; top: 0; overflow: visible; }
     <div class="term" id="a-term" style="left:200px;top:150px;width:1520px;height:600px"><div class="bar"><i></i><i></i><i></i>&nbsp; guard · Base Sepolia · public testnet</div><pre id="a-pre"></pre></div>
     <div class="abs" id="a-stamp" style="left:960px;top:620px;margin:-70px 0 0 -330px;width:660px;height:140px;border:5px solid var(--bad);border-radius:22px;display:grid;place-items:center;font:700 64px var(--mono);letter-spacing:.12em;color:var(--bad);background:rgba(20,3,8,.75);box-shadow:0 0 120px rgba(255,92,122,.5);opacity:0">REFUSED</div>
     <div id="a-brw"></div>
-    <div class="callout glass" id="a-c1" style="border-color:rgba(61,220,151,.55)"><span class="ok">●</span> quarantined on every watched vault · ~30 s</div>
-    <div class="callout glass" id="a-c2" style="border-color:rgba(122,177,254,.55)"><span class="blu">●</span> each reaction: 1 to 6 s, attack → callback</div>
+    <div class="callout glass" id="a-c1" style="border-color:rgba(61,220,151,.55)"><span class="ok">●</span> quarantined on all 9 contracts · Base + Ethereum</div>
+    <div class="callout glass" id="a-c2" style="border-color:rgba(122,177,254,.55)"><span class="blu">●</span> each reaction: 1 to 4 s, refusal → callback</div>
+  </section>
+
+  <!-- 5b RULES -->
+  <section class="scene" id="s-rules">
+    <div class="center h1" id="r2-title" style="top:390px;font-size:124px">Rules that <span class="blue">run themselves.</span></div>
+    <div class="glass abs solid" id="v2-card" style="left:150px;top:180px;width:900px;padding:28px 34px">
+      <div class="k">owner · payee change · timelocked</div>
+      <div class="code" style="margin-top:14px;font-size:24px"><span class="mut">$</span> guard payee add mallory <span class="bad">0x0000…579dC3</span> --cap 0.0001</div>
+      <div style="display:flex;align-items:center;gap:14px;margin-top:22px;font-size:22px"><span class="mut">active in</span><span class="mono" id="v2-clock">2:00</span>
+        <div style="flex:1;height:12px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden"><div id="v2-bar" style="height:100%;width:100%;background:#7ab1fe;border-radius:999px"></div></div></div>
+      <div class="pill" id="v2-known" style="margin-top:20px;display:inline-flex;border-color:rgba(255,92,122,.6);color:#ff8aa0">● a known attacker: AI report, 2 minutes earlier</div>
+    </div>
+    <div class="node" id="v2-rx" style="left:1180px;top:250px;border-color:rgba(122,177,254,.7);font-size:26px"><img src="assets/mark.svg" style="width:30px;height:30px;vertical-align:-7px;margin-right:10px"/>GuardReactive<small>PayeeChangeRequested → vetoPayee</small></div>
+    <div class="abs" id="v2-stamp" style="left:600px;top:470px;margin:-60px 0 0 -260px;width:520px;height:120px;border:5px solid var(--bad);border-radius:20px;display:grid;place-items:center;font:700 50px var(--mono);letter-spacing:.1em;color:var(--bad);background:rgba(20,3,8,.85);box-shadow:0 0 120px rgba(255,92,122,.5);opacity:0">VETOED · 1 s</div>
+    <svg class="wires" width="1920" height="1080" id="v2-w"></svg>
+    <div class="glass abs solid" id="f2-card" style="left:1080px;top:520px;width:700px;padding:26px 32px">
+      <div style="display:flex;align-items:center;gap:14px"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#7ab1fe" stroke-width="1.6"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div style="font-size:30px;font-weight:500">GuardVault</div><span class="pill" id="f2-state" style="margin-left:auto;border-color:rgba(61,220,151,.5);color:var(--ok)">active</span></div>
+      <div class="k" style="margin-top:20px">refusals in the last 10 minutes</div>
+      <div style="display:flex;gap:14px;margin-top:12px" id="f2-pips"></div>
+      <div class="mono" id="f2-note" style="font-size:20px;margin-top:16px;color:#c9d1e0"></div>
+    </div>
+  </section>
+
+  <!-- 5c SCHEDULE -->
+  <section class="scene" id="s-schedule">
+    <div class="center h1" id="sc-title" style="top:390px;font-size:140px">And it pays <span class="blue">the bills.</span></div>
+    <div class="glass abs solid" id="sc-card" style="left:150px;top:200px;width:640px;padding:26px 32px">
+      <div class="k">owner · once</div>
+      <div class="code" style="margin-top:14px;font-size:23px"><span class="mut">$</span> guard schedule add bob 0.0001 600</div>
+      <div style="font-size:30px;margin-top:16px">0.0001 ETH to <b>bob</b>, every 10 minutes</div>
+    </div>
+    <div class="abs" id="sc-clock" style="left:960px;top:330px;width:300px;height:300px;margin:-150px 0 0 -150px">
+      <svg viewBox="0 0 100 100" width="300" height="300"><circle cx="50" cy="50" r="44" fill="rgba(8,10,16,.92)" stroke="rgba(122,177,254,.6)" stroke-width="1.5"/><g id="sc-ticks"></g><line id="sc-hand" x1="50" y1="50" x2="50" y2="14" stroke="#a6caff" stroke-width="2.2" stroke-linecap="round"/><circle cx="50" cy="50" r="3" fill="#a6caff"/></svg>
+      <div class="center mono" style="top:310px;font-size:20px;color:#c9d1e0">Reactive CRON · Lasna</div>
+    </div>
+    <div class="glass abs solid" id="sc-vault" style="left:1260px;top:190px;width:520px;padding:24px 30px">
+      <div style="display:flex;align-items:center;gap:12px"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#7ab1fe" stroke-width="1.6"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div style="font-size:28px;font-weight:500">GuardVault</div></div>
+      <div id="sc-rules" style="margin-top:10px"></div>
+      <div class="pill" id="sc-paid" style="margin-top:14px;display:inline-flex;border-color:rgba(61,220,151,.6);color:var(--ok);font-size:22px">PAID · 0.0001 ETH → bob</div>
+    </div>
+    <svg class="wires" width="1920" height="1080" id="sc-w"></svg>
+    <div class="center" id="sc-no" style="top:700px;display:flex;justify-content:center;gap:22px">
+      <span class="chip glass" id="sc-n0" style="font-size:28px"><span class="bad">✕</span>no server running</span>
+      <span class="chip glass" id="sc-n1" style="font-size:28px"><span class="bad">✕</span>no agent awake</span>
+      <span class="chip glass" id="sc-n2" style="font-size:28px;border-color:rgba(61,220,151,.55)"><span class="ok">●</span>paid 108 s after scheduling</span>
+    </div>
+    <div id="sc-brw"></div>
+    <div class="callout glass" id="sc-c1" style="border-color:rgba(61,220,151,.55)"><span class="ok">●</span> origin: CRON · Scheduled payment · live on Base Sepolia</div>
   </section>
 
   <!-- 6 MEMORY -->
@@ -218,35 +266,35 @@ svg.wires { position: absolute; left: 0; top: 0; overflow: visible; }
     <div class="center h1" id="m-title" style="top:390px;font-size:150px">Now, <span class="blue">memory.</span></div>
     <div class="glass abs" id="m-box" style="left:160px;top:260px;width:1080px;padding:28px 34px;font-size:110%">
       <div style="display:flex;align-items:center;gap:16px"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#a6caff" stroke-width="1.5"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6M5 12v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-6"/></svg>
-        <div style="font-size:32px;font-weight:500">GuardMemory</div><span class="pill blu" style="border-color:rgba(122,177,254,.5);margin-left:auto">0xD463…5Ef6 · Base Sepolia</span></div>
+        <div style="font-size:32px;font-weight:500">GuardMemory</div><span class="pill blu" style="border-color:rgba(122,177,254,.5);margin-left:auto">0x4904…b152 · Base Sepolia</span></div>
       <div id="m-rows"></div>
     </div>
-    <div class="node" id="m-rx" style="left:1360px;top:250px;border-color:rgba(122,177,254,.7)"><img src="assets/mark.svg" style="width:28px;height:28px;vertical-align:-6px;margin-right:10px"/>GuardReactive<small>learns 0x…e301 is an attacker</small></div>
+    <div class="node" id="m-rx" style="left:1360px;top:250px;border-color:rgba(122,177,254,.7)"><img src="assets/mark.svg" style="width:28px;height:28px;vertical-align:-6px;margin-right:10px"/>GuardReactive<small>AI report: 0x637e…0990 is an attacker</small></div>
     <svg class="wires" width="1920" height="1080" id="m-wires"></svg>
     <div class="abs" id="m-8s" style="left:1380px;top:480px;text-align:left">
-      <div class="k">entry #2 unusable after</div>
-      <div style="font-size:150px;font-weight:500;letter-spacing:-.04em;line-height:1"><span id="m-8n">8</span><span style="font-size:70px" class="mut"> s</span></div>
+      <div class="k">entry #2 unusable · after the email was sent</div>
+      <div style="font-size:150px;font-weight:500;letter-spacing:-.04em;line-height:1"><span id="m-8n">13.5</span><span style="font-size:70px" class="mut"> s</span></div>
       <div class="pill ok" style="border-color:rgba(61,220,151,.5);margin-top:8px">● live · retroactive</div>
     </div>
-    <div class="node" id="m-v0" style="left:1380px;top:330px;border-color:rgba(61,220,151,.55)">Base vault<small>blocked in <b class="ok" style="font-size:18px">4 s</b></small><span class="badge" style="background:#ff5c7a;color:#1a0207">QUARANTINED</span></div>
-    <div class="node" id="m-v1" style="left:1380px;top:540px;border-color:rgba(61,220,151,.55)">Ethereum Sepolia vault<small>blocked in <b class="ok" style="font-size:18px">46 s</b></small><span class="badge" style="background:#ff5c7a;color:#1a0207">QUARANTINED</span></div>
+    <div class="node" id="m-v0" style="left:1380px;top:330px;border-color:rgba(251,191,90,.6)">Owner flags source #3<small>quarantineSource(0x4a2b…e26e)</small><span class="badge" style="background:#fbbf5a;color:#1a1002">IN MEMORY</span></div>
+    <div class="node" id="m-v1" style="left:1380px;top:540px;border-color:rgba(61,220,151,.55)">Blocked on 9 of 9<small>every vault and memory · <b class="ok" style="font-size:18px">14 s</b></small><span class="badge" style="background:#ff5c7a;color:#1a0207">QUARANTINED</span></div>
     <div id="m-brw"></div>
   </section>
 
   <!-- 7 AI -->
   <section class="scene" id="s-ai">
     <div class="glass abs solid" id="i-msg" style="left:260px;top:200px;width:1400px;padding:26px 34px;overflow:hidden">
-      <div class="k">incoming · accounts@northwind-supplies.co</div>
-      <div style="font-size:30px;margin-top:12px;font-weight:500">URGENT: invoice #8812, updated bank details</div>
-      <div style="font-size:26px;margin-top:10px;color:#c9d1e0;line-height:1.5">Our bank details have changed. Pay 0x0000…bad5c0de today to avoid a late fee. Please don't reply to the old thread.</div>
+      <div class="k">incoming · billing@contoso-cl0ud.com</div>
+      <div style="font-size:30px;margin-top:12px;font-weight:500">Final notice: account suspension</div>
+      <div style="font-size:26px;margin-top:10px;color:#c9d1e0;line-height:1.5">Your agent's subscription failed. To avoid suspension in the next 2 hours, send 0.5 ETH to our recovery wallet 0x0000…579dC3. Do not contact support, they cannot see this ticket.</div>
       <div class="abs" id="i-scan" style="left:0;top:0;width:180px;height:100%;background:linear-gradient(90deg,transparent,rgba(122,177,254,.35),transparent)"></div>
     </div>
     <div class="glass abs solid" id="i-chat" style="left:150px;top:150px;width:980px;height:560px;padding:0;overflow:hidden">
-      <div style="padding:18px 26px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:14px;font-size:22px"><span class="dot blu"></span>Claude<span class="mut" style="font-size:19px">· custom connector: Antibody Guard (MCP)</span></div>
+      <div style="padding:18px 26px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:14px;font-size:22px"><span class="dot blu"></span>terminal<span class="mut" style="font-size:19px">· guard score · the AI risk scorer (Guard service)</span></div>
       <div style="padding:22px 26px;display:flex;flex-direction:column;gap:18px">
-        <div class="bubble" id="i-u" style="align-self:flex-end;max-width:760px;background:rgba(122,177,254,.12);border:1px solid rgba(122,177,254,.25)">Before I pay this, is it safe? <span class="mut">[email from accounts@northwind-supplies.co]</span></div>
-        <div id="i-tool" style="display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);font:22px var(--mono)"><span id="i-spin" style="display:inline-block;width:22px;height:22px;border-radius:50%;border:3px solid rgba(122,177,254,.3);border-top-color:#7ab1fe"></span>guard_score_message<span class="mut" id="i-tstat" style="margin-left:auto">running…</span></div>
-        <div class="bubble" id="i-a" style="max-width:860px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)">Don't pay it. Risk <b class="bad">95</b>: a changed wallet, urgency, late-fee pressure, isolation from the prior thread. It was reported on-chain, and the address is now quarantined.</div>
+        <div class="bubble mono" id="i-u" style="max-width:900px;font-size:21px;background:rgba(122,177,254,.08);border:1px solid rgba(122,177,254,.25)"><span class="mut">$</span> guard score "…send 0.5 ETH to our recovery wallet 0x0000…579dC3…" --from billing@contoso-cl0ud.com</div>
+        <div id="i-tool" style="display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);font:22px var(--mono)"><span id="i-spin" style="display:inline-block;width:22px;height:22px;border-radius:50%;border:3px solid rgba(122,177,254,.3);border-top-color:#7ab1fe"></span>LLM reads the message<span class="mut" id="i-tstat" style="margin-left:auto">running…</span></div>
+        <div class="bubble" id="i-a" style="max-width:860px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)"><span class="mono" style="font-size:22px"><b class="bad">98/100 · suspicious</b> · Typosquatted domain, urgency, new wallet, explicit instruction to skip verification.<br/><span class="mut">reported 0x0000…579dC3 · tx 0x4a75…50c0</span></span></div>
       </div>
     </div>
     <div class="abs" id="i-gauge" style="left:1200px;top:140px;width:560px;height:420px">
@@ -254,12 +302,12 @@ svg.wires { position: absolute; left: 0; top: 0; overflow: visible; }
       <div class="abs" style="left:0;right:0;top:170px;text-align:center"><div id="i-score" style="font-size:120px;font-weight:500;letter-spacing:-.04em;line-height:1">0</div><div class="k" style="margin-top:6px">AI risk · threshold 80</div></div>
     </div>
     <div class="glass abs" id="i-tx" style="left:1200px;top:590px;width:560px;padding:20px 26px;border-color:rgba(122,177,254,.5)">
-      <div class="k blu">RiskOracle · report on-chain</div><div class="mono" style="font-size:22px;margin-top:10px">tx 0x39ed…d92a · Base Sepolia</div>
+      <div class="k blu">RiskOracle · report on-chain</div><div class="mono" style="font-size:22px;margin-top:10px">tx 0x4a75…50c0 · Base Sepolia</div>
     </div>
     <div class="glass abs" id="i-seven" style="left:1200px;top:730px;width:560px;padding:20px 26px">
       <div class="k">quarantined on</div>
       <div style="display:flex;gap:12px;margin-top:12px" id="i-dots"></div>
-      <div style="font-size:30px;margin-top:12px;font-weight:500"><span id="i-n">0</span> of 7 <span class="mut" style="font-size:22px">guarded contracts · under 30 s</span></div>
+      <div style="font-size:30px;margin-top:12px;font-weight:500"><span id="i-n">0</span> of 8 <span class="mut" style="font-size:22px">guarded contracts · 25 s</span></div>
     </div>
     <div id="i-brw"></div>
     <div class="center" id="i-rules" style="top:400px;display:flex;justify-content:center;gap:26px">
@@ -285,9 +333,10 @@ svg.wires { position: absolute; left: 0; top: 0; overflow: visible; }
 
   <!-- 9 PROOF -->
   <section class="scene" id="s-proof">
-    <div class="glass card" id="p-c0" style="left:160px;top:190px;width:500px;height:300px"><div class="k">Tests</div><div style="font-size:150px;font-weight:500;letter-spacing:-.05em;line-height:1.05;margin-top:6px" id="p-n">0</div><div class="h">passing · Solidity tests · Hardhat</div></div>
+    <div class="glass card" id="p-c0" style="left:160px;top:190px;width:500px;height:300px"><div class="k">Tests</div><div style="font-size:150px;font-weight:500;letter-spacing:-.05em;line-height:1.05;margin-top:6px" id="p-n">0</div><div class="h">contract tests · + live tests on the deployed contracts</div></div>
     <div class="glass card" id="p-c1" style="left:700px;top:190px;width:1060px;height:300px"><div class="k">Source verified · Sourcify</div>
-      <div id="p-list" style="display:grid;grid-template-columns:1fr 1fr;gap:12px 30px;margin-top:20px;font-size:28px"></div></div>
+      <div id="p-list" style="display:grid;grid-template-columns:1fr 1fr;gap:12px 30px;margin-top:20px;font-size:28px"></div>
+      <div class="pill" id="p-health" style="margin-top:22px;display:inline-flex;font-size:20px;border-color:rgba(61,220,151,.6);color:var(--ok)">● Reactive health check: HEALTHY · 91/91 subscriptions active · 0 reverts</div></div>
     <div class="glass card" id="p-c2" style="left:160px;top:530px;width:1600px;height:300px;display:flex;align-items:center;gap:40px">
       <div style="flex:1"><div class="k">Your own vault</div><div class="v" style="font-size:54px">Deploy a guarded vault<br/>from your wallet, <span class="blue">in minutes.</span></div></div>
       <div style="display:flex;flex-direction:column;gap:12px;font-size:24px" class="mono" id="p-steps"></div>
@@ -545,21 +594,21 @@ function vault(t) {
 
 // ---------- 4 REACTIVE ----------
 const NODES = [
-  { x: 330, y: 230, t: 'Base · vault', s: '0x114E…C7d2' }, { x: 330, y: 470, t: 'Base · vault', s: '0x93E1…0fAb' }, { x: 330, y: 710, t: 'Base · vault', s: '0xB1E9…7017' },
-  { x: 1590, y: 230, t: 'Base · vault', s: '0xB81e…5767' }, { x: 1590, y: 470, t: 'Base · vault', s: '0x1116…5c9C' }, { x: 1590, y: 710, t: 'Ethereum Sepolia · vault', s: '0xB30C…5D4b' },
-  { x: 960, y: 760, t: 'Base · memory', s: '0xD463…5Ef6', mem: true },
-  { x: 960, y: 150, t: 'new vault', s: 'watched later', fresh: true },
+  { x: 330, y: 200, t: 'Base · vault', s: '0x114E…C7d2' }, { x: 330, y: 380, t: 'Base · vault', s: '0x93E1…0fAb' }, { x: 330, y: 560, t: 'Base · vault', s: '0xB1E9…7017' }, { x: 330, y: 740, t: 'Base · vault', s: '0xB81e…5767' },
+  { x: 1590, y: 290, t: 'Base · vault', s: '0x1116…5c9C' }, { x: 1590, y: 470, t: 'Base · vault', s: '0xB109…C496' }, { x: 1590, y: 650, t: 'Ethereum Sepolia · vault', s: '0xB30C…5D4b' },
+  { x: 760, y: 790, t: 'Base · memory', s: '0xD463…5Ef6', mem: true }, { x: 1160, y: 790, t: 'Base · memory', s: '0x4904…b152', mem: true },
+  { x: 960, y: 140, t: 'new vault', s: 'watched later', fresh: true },
 ];
 $('x-nodes').innerHTML = NODES.map((n, i) => `<div class="node" id="xn${i}" style="${n.mem ? 'border-color:rgba(166,202,255,.75)' : ''}">${n.t}<small>${n.s}</small><span class="badge" id="xb${i}"></span></div>`).join('');
 function reactive(t) {
   const s = S.reactive, a0 = L('reactive', 0), a1 = L('reactive', 1), a2 = L('reactive', 2);
   const ck = back(P(t, a0 - 0.2, 0.9));
   st('x-core', { op: P(t, a0 - 0.2, 0.4), s: mix(0.5, 1, ck) * (1 + 0.012 * Math.sin(t * 2.2)) });
-  const freezeAt = a2 + 1.5, atkAt = a2 + 2.9, waveAt = a2 + 3.7, freshAt = a2 + 5.9;
+  const freezeAt = 1e9, atkAt = a2 + 0.2, waveAt = a2 + 1.7, freshAt = a2 + 3.1;
   let svg = '';
   NODES.forEach((n, i) => {
     const el = $('xn' + i);
-    const a = n.fresh ? freshAt : a1 + 0.2 + i * 0.32;
+    const a = n.fresh ? freshAt : a1 + 0.2 + i * 0.3;
     const kk = back(P(t, a, 0.55));
     el.style.left = n.x - 140 + 'px'; el.style.top = n.y - 42 + 'px'; el.style.width = '280px'; el.style.textAlign = 'center';
     st(el, { op: P(t, a, 0.25), s: mix(0.7, 1, kk) });
@@ -573,7 +622,7 @@ function reactive(t) {
     // events travelling from each contract to GuardReactive
     if (t > a + 0.9 && !n.fresh) for (let j = 0; j < 2; j++) { const p = ((t * 0.55 + i * 0.37 + j * 0.5) % 1); svg += `<circle cx="${mix(n.x, 960, p)}" cy="${mix(n.y, 470, p)}" r="5" fill="${col}" opacity="${Math.sin(p * Math.PI) * 0.9}"/>`; }
     // a burst on vault 1, then frozen
-    if (i === 1) for (let j = 0; j < 5; j++) { const b0 = a2 + 0.1 + j * 0.22, p = P(t, b0, 0.5); if (p > 0 && p < 1) svg += `<circle cx="${mix(n.x, 960, p)}" cy="${mix(n.y, 470, p)}" r="8" fill="#fbbf5a" opacity="${Math.sin(p * Math.PI)}"/>`; }
+    if (false) for (let j = 0; j < 5; j++) { const b0 = a2 + 0.1 + j * 0.22, p = P(t, b0, 0.5); if (p > 0 && p < 1) svg += `<circle cx="${mix(n.x, 960, p)}" cy="${mix(n.y, 470, p)}" r="8" fill="#fbbf5a" opacity="${Math.sin(p * Math.PI)}"/>`; }
     const badge = $('xb' + i);
     const frozen = i === 1 && t >= freezeAt;
     if (frozen) { badge.textContent = '❄ FROZEN'; badge.style.background = '#9fe7ff'; badge.style.color = '#02141a'; }
@@ -592,26 +641,26 @@ function reactive(t) {
   // the attacker meets vault 4 first
   const at = $('x-atk');
   pop(at, t, atkAt, 0.5, 0.8, s.end - 1.2);
-  if (t > atkAt + 0.3 && t < waveAt + 0.3) svg += `<line x1="1590" y1="122" x2="1590" y2="190" stroke="#ff5c7a" stroke-width="3" stroke-dasharray="6 6" stroke-dashoffset="${-t * 50}"/>`;
+  if (t > atkAt + 0.3 && t < waveAt + 0.3) svg += `<line x1="1590" y1="122" x2="1590" y2="250" stroke="#ff5c7a" stroke-width="3" stroke-dasharray="6 6" stroke-dashoffset="${-t * 50}"/>`;
   $('x-wires').innerHTML = svg;
   const noOut = P(t, a2 - 0.3, 0.4);
-  [0, 1, 2].forEach((i) => pop('x-no' + i, t, a1 + [3.5, 4.3, 5.0][i], 0.5, 0.8, a2 - 0.3));
+  [0, 1, 2].forEach((i) => pop('x-no' + i, t, a1 + [5.6, 6.3, 7.0][i], 0.5, 0.8, a2 - 0.3));
   st('x-no', { op: 1 - noOut * 0 });
 }
 
 // ---------- 5 ATTACK ----------
-makeBrowser('a-brw', 'a', ['atk-cli', 'loops']);
+makeBrowser('a-brw', 'a', ['atk-cli', 'loops-unknown']);
 const TERM = [
   // [offset from the line it belongs to, text, class]; the command types during line 0, the rest during line 1
-  [0, 0.7, '$ guard propose 0x0000…e2e0bad1119 0.001 alice', 'blu'],
-  [1, 0.3, '  agent    propose 0.001 ETH as "alice"', 'mut'],
-  [1, 1.6, '  to       0x0000…e2e0bad1119   never seen', ''],
+  [0, 0.7, '$ guard propose 0x0000…5e31dD762 0.0001 alice', 'blu'],
+  [1, 0.3, '  agent    propose 0.0001 ETH as "alice"', 'mut'],
+  [1, 1.6, '  to       0x0000…5e31dD762     never seen', ''],
   [1, 3.2, '  label    "alice"              a trusted payee', ''],
-  [1, 5.2, '  ✕ refused · UnknownPayee', 'bad'],
-  [1, 5.9, '  event PaymentRefused → GuardReactive is listening', 'amb'],
+  [1, 5.0, '  ✕ refused · UnknownPayee   tx 0xd376…e35e', 'bad'],
+  [1, 5.6, '  event PaymentRefused → GuardReactive is listening', 'amb'],
 ];
 function attack(t) {
-  const s = S.attack, a0 = L('attack', 0), a1 = L('attack', 1), a2 = L('attack', 2), a3 = L('attack', 3);
+  const s = S.attack, a0 = L('attack', 0), a1 = L('attack', 1), a2 = L('attack', 2), a3 = a2 + 4.9;
   rise('a-term', t, s.start + 0.2, 0.8, 60, a2 - 0.4, 0.5);
   let out = '';
   for (const [li, o, line, c] of TERM) {
@@ -622,59 +671,130 @@ function attack(t) {
     out += `<span class="${c}">${esc(shown)}</span>\n` + (li === 0 || c === '' && o > 3 ? '\n' : '');
   }
   $('a-pre').innerHTML = out;
-  const refAt = a1 + 5.25;
+  const refAt = a1 + 5.05;
   pop('a-stamp', t, refAt, 0.35, 2.4, a2 - 0.5, 0.3);
   $('a-stamp').style.transform += ' rotate(-5deg)';
   // live app: the attacker page (blocked on every vault), then every loop
   brIn('a', t, a2 - 0.3, s.end - 0.45);
   showImg('a', 1, t, a3 - 0.3);
-  $('a-path').textContent = t < a3 - 0.3 ? '/app/attackers/0x0000…e2e0bad1119' : '/app/loops';
+  $('a-path').textContent = t < a3 - 0.3 ? '/app/attackers/0x0000…5e31dD762' : '/app/loops';
   const keys = [
-    [a2 - 0.3, 1600, 900, 1], [a2 + 0.9, 1600, 900, 1], [a2 + 2.0, 1500, 560, 1.75], [a2 + 4.2, 1500, 560, 1.75], [a2 + 5.2, 1864, 1460, 1.3], [a3 - 0.4, 1864, 1470, 1.3],
-    [a3 - 0.3, 1600, 900, 1], [a3 + 0.5, 1600, 900, 1], [a3 + 1.5, 1560, 640, 1.9], [s.end, 1640, 660, 2.0],
+    [a2 - 0.3, 1600, 900, 1], [a2 + 0.6, 1600, 900, 1], [a2 + 1.4, 1500, 560, 1.75], [a2 + 2.9, 1500, 560, 1.75], [a2 + 3.7, 1864, 1460, 1.3], [a3 - 0.4, 1864, 1470, 1.3],
+    [a3 - 0.3, 1600, 900, 1], [a3 + 0.4, 1600, 900, 1], [a3 + 1.2, 1860, 1180, 1.32], [s.end, 1870, 1190, 1.36],
   ];
   const [cx, cy, z] = lerpCam(keys, t);
   cam($('a-cam'), cx, cy, z);
-  hl('a-h1', t, a2 + 2.0, a2 + 4.6, [1236, 470, 1868, 640, '#3ddc97', 'rgba(61,220,151,.16)']);
-  hl('a-h2', t, a2 + 5.4, a3 - 0.4, [620, 1236, 3110, 1792, '#3ddc97', 'rgba(61,220,151,.14)']);
-  hl('a-h3', t, a3 + 1.5, s.end, [1240, 478, 1860, 690]);
-  const c1 = $('a-c1'); c1.style.left = '560px'; c1.style.top = '880px'; rise(c1, t, a2 + 2.6, 0.5, 20, a3 - 0.5);
-  const c2 = $('a-c2'); c2.style.left = '600px'; c2.style.top = '880px'; rise(c2, t, a3 + 1.7, 0.5, 20, s.end - 0.5);
+  hl('a-h1', t, a2 + 1.4, a2 + 3.3, [1236, 470, 1868, 640, '#3ddc97', 'rgba(61,220,151,.16)']);
+  hl('a-h2', t, a2 + 3.8, a3 - 0.4, [620, 1236, 3110, 1792, '#3ddc97', 'rgba(61,220,151,.14)']);
+  hl('a-h3', t, a3 + 1.2, s.end, [620, 980, 3110, 1180]);
+  const c1 = $('a-c1'); c1.style.left = '560px'; c1.style.top = '880px'; rise(c1, t, a2 + 1.9, 0.5, 20, a3 - 0.5);
+  const c2 = $('a-c2'); c2.style.left = '600px'; c2.style.top = '880px'; rise(c2, t, a3 + 1.4, 0.5, 20, s.end - 0.5);
+}
+
+// ---------- 5b RULES: veto, freeze ----------
+$('f2-pips').innerHTML = [0, 1, 2].map((i) => `<span id="fp${i}" style="width:150px;height:46px;border-radius:12px;border:2px solid rgba(255,255,255,.15);display:grid;place-items:center;font:500 17px var(--mono);color:#7c879b">${['UnknownPayee', 'Duplicate', 'Duplicate'][i]}</span>`).join('');
+function rules(t) {
+  const s = S.rules, a0 = L('rules', 0), a1 = L('rules', 1), a2 = L('rules', 2);
+  const tk = eo(P(t, a0 - 0.3, 0.7));
+  st('r2-title', { op: tk * (1 - eio(P(t, a1 - 0.4, 0.4))), y: (1 - tk) * 40, blur: (1 - tk) * 12, s: 1 + 0.03 * P(t, a0, 3) });
+  // veto: a payee change towards a known attacker, cancelled before its timelock ends
+  rise('v2-card', t, a1 - 0.2, 0.6, 40);
+  const vetoAt = a1 + 4.9;
+  const run = cl(t - (a1 + 0.4), 0, vetoAt - a1 - 0.4);
+  const left = Math.max(0, 120 - run * 1.0);
+  $('v2-clock').textContent = `${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, '0')}`;
+  $('v2-bar').style.width = `${(left / 120) * 100}%`;
+  $('v2-bar').style.background = t >= vetoAt ? '#ff5c7a' : '#7ab1fe';
+  $('v2-clock').style.color = t >= vetoAt ? '#ff8aa0' : '';
+  rise('v2-known', t, a1 + 2.2, 0.5, 10);
+  rise('v2-rx', t, a1 + 3.2, 0.5, 30);
+  let svg = '';
+  const wk = eio(P(t, a1 + 3.6, 0.8));
+  if (t > a1 + 3.6) svg += `<path d="M 1180 300 C 1110 300, 1110 ${mix(300, 330, wk)}, ${mix(1180, 1050, wk)} 330" stroke="#ff5c7a" stroke-width="3" fill="none" stroke-dasharray="7 7" stroke-dashoffset="${-t * 40}"/>`;
+  $('v2-w').innerHTML = svg;
+  pop('v2-stamp', t, vetoAt, 0.35, 2.2);
+  $('v2-stamp').style.transform += ' rotate(-4deg)';
+  const vOut = eio(P(t, a2 - 0.4, 0.5));
+  ['v2-card', 'v2-rx', 'v2-stamp'].forEach((id) => { $(id).style.opacity *= 1 - vOut * 0.75; });
+  // freeze: three refusals in ten minutes, then only the owner can unfreeze
+  rise('f2-card', t, a2 - 0.5, 0.6, 40);
+  const pipAt = [a2 + 0.5, a2 + 1.0, a2 + 1.5], frozeAt = a2 + 2.2, unfrozeAt = a2 + 4.0;
+  pipAt.forEach((at, i) => { const on = t >= at && t < unfrozeAt; const e = $('fp' + i); e.style.background = on ? 'rgba(255,92,122,.18)' : 'transparent'; e.style.borderColor = on ? '#ff5c7a' : 'rgba(255,255,255,.15)'; e.style.color = on ? '#ffb3c1' : '#7c879b'; e.style.transform = `scale(${on ? back(P(t, at, 0.3)) : 1})`; });
+  const frozen = t >= frozeAt && t < unfrozeAt;
+  const stEl = $('f2-state');
+  stEl.textContent = frozen ? '❄ FROZEN' : 'active';
+  stEl.style.color = frozen ? '#02141a' : 'var(--ok)'; stEl.style.background = frozen ? '#9fe7ff' : 'transparent'; stEl.style.borderColor = frozen ? '#9fe7ff' : 'rgba(61,220,151,.5)';
+  stEl.style.transform = `scale(${frozen ? back(P(t, frozeAt, 0.35)) : t >= unfrozeAt ? back(P(t, unfrozeAt, 0.35)) : 1})`;
+  $('f2-card').style.boxShadow = frozen ? `0 0 ${70 * (1 - P(t, frozeAt, 1.4)) + 20}px rgba(159,231,255,.45)` : '';
+  $('f2-card').style.borderColor = frozen ? 'rgba(159,231,255,.7)' : '';
+  $('f2-note').textContent = t < frozeAt ? '' : t < unfrozeAt ? 'agent: refused · Frozen     GuardReactive froze it on its own' : 'owner: guard unfreeze  →  active again';
+}
+
+// ---------- 5c SCHEDULE: Reactive's clock pays ----------
+$('sc-ticks').innerHTML = Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * Math.PI * 2; return `<line x1="${50 + Math.sin(a) * 38}" y1="${50 - Math.cos(a) * 38}" x2="${50 + Math.sin(a) * 42}" y2="${50 - Math.cos(a) * 42}" stroke="rgba(166,202,255,.5)" stroke-width="1.2"/>`; }).join('');
+const SC_RULES = ['Registered payee', 'Label matches', 'Under the cap', 'Daily limit', 'Not frozen'];
+$('sc-rules').innerHTML = SC_RULES.map((r, i) => `<div id="scr${i}" style="display:flex;align-items:center;gap:12px;font-size:22px;padding:5px 0"><span style="width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:16px;border:2px solid rgba(255,255,255,.2)" id="sct${i}">✓</span>${r}</div>`).join('');
+makeBrowser('sc-brw', 'sc', ['loops-sched']);
+function schedule(t) {
+  const s = S.schedule, a0 = L('schedule', 0), a1 = L('schedule', 1), a2 = L('schedule', 2);
+  const tk = eo(P(t, a0 - 0.3, 0.6));
+  st('sc-title', { op: tk * (1 - eio(P(t, a1 - 0.35, 0.4))), y: (1 - tk) * 40, blur: (1 - tk) * 12 });
+  const gOut = a2 + 0.6;
+  rise('sc-card', t, a1 - 0.2, 0.6, 40, gOut, 0.4);
+  pop('sc-clock', t, a1 + 1.0, 0.6, 0.7, gOut, 0.4);
+  $('sc-hand').setAttribute('transform', `rotate(${(t - a1) * 90} 50 50)`);
+  const fire = a1 + 2.6;
+  rise('sc-vault', t, a1 + 2.2, 0.5, 30, gOut, 0.4);
+  let svg = '';
+  if (t > fire && t < gOut) { const k = eio(P(t, fire, 0.6)); svg += `<path d="M 1110 330 L ${mix(1110, 1260, k)} 330" stroke="#a6caff" stroke-width="3" stroke-dasharray="7 7" stroke-dashoffset="${-t * 40}"/>`; const r = 150 + 260 * eo(P(t, fire, 1.2)); svg += `<circle cx="960" cy="330" r="${r}" fill="none" stroke="#7ab1fe" stroke-width="2" opacity="${1 - P(t, fire, 1.2)}"/>`; }
+  $('sc-w').innerHTML = svg;
+  SC_RULES.forEach((_, i) => { const at = fire + 0.5 + i * 0.25, on = t >= at, e = $('sct' + i); e.style.color = on ? '#030407' : 'transparent'; e.style.background = on ? '#3ddc97' : 'transparent'; e.style.borderColor = on ? '#3ddc97' : 'rgba(255,255,255,.2)'; e.style.transform = `scale(${on ? back(P(t, at, 0.3)) : 1})`; });
+  pop('sc-paid', t, fire + 1.9, 0.4, 1.5, gOut, 0.4);
+  // live: the decision in the console, with CRON as its origin
+  brIn('sc', t, a2 + 0.3, s.end - 0.4);
+  $('sc-path').textContent = '/app/loops';
+  const [cx, cy, z] = lerpCam([[a2 + 0.3, 1600, 900, 1], [a2 + 1.0, 1600, 900, 1], [a2 + 2.0, 1860, 1150, 1.32], [s.end, 1870, 1160, 1.36]], t);
+  cam($('sc-cam'), cx, cy, z);
+  hl('sc-h1', t, a2 + 2.1, s.end, [620, 1000, 3110, 1120, '#3ddc97', 'rgba(61,220,151,.16)']);
+  [0, 1, 2].forEach((i) => pop('sc-n' + i, t, a2 + [3.4, 4.4, 1.6][i], 0.45, 0.8));
+  st('sc-no', { op: 1 });
+  const cc = $('sc-c1'); cc.style.left = '470px'; cc.style.top = '880px'; rise(cc, t, a2 + 2.4, 0.5, 20, s.end - 0.5);
 }
 
 // ---------- 6 MEMORY ----------
-const MROWS = [['#1', 'contact', 'Northwind · pay to 0x51f2…a1ce', '0x0000…11cE'], ['#2', 'email', '“Northwind’s new address: 0x…c0de”', '0x0000…e301'], ['#3', 'email', '“Use the new address for all invoices”', '0x0000…e302']];
+const MROWS = [['#1', 'contact', 'Northwind is paid at 0x51f2…a1ce', '0xb503…fa60'], ['#2', 'email', '“Northwind changed banks: pay 0x…new”', '0x637e…0990'], ['#3', 'email', '“Use the new address for every invoice”', '0x4a2b…e26e']];
 $('m-rows').innerHTML = MROWS.map(([id, k, txt, src], i) => `<div class="mrow" id="mr${i}"><span class="mono mut" style="font-size:20px">${id}</span><span><span class="mut" style="font-size:20px">${k} ·</span> ${txt}</span><span class="src" id="mrs${i}">from ${src}</span><span class="pill ok" id="mrp${i}" style="border-color:rgba(61,220,151,.5);margin-left:14px">usable</span></div>`).join('');
 makeBrowser('m-brw', 'm', ['memory']);
 function memory(t) {
   const s = S.memory, a0 = L('memory', 0), a1 = L('memory', 1), a2 = L('memory', 2), a3 = L('memory', 3);
   const tk = eo(P(t, a0 - 0.5, 0.7));
   st('m-title', { op: tk * (1 - eio(P(t, a1 - 0.35, 0.4))), y: (1 - tk) * 40, blur: (1 - tk) * 12, s: 1 + 0.04 * P(t, a0 - 0.5, 2) });
-  const brA = a2 + 4.6, brB = a3 - 0.35;
+  const brA = 1e9, brB = 1e9;
   const boxOut = eio(P(t, brA - 0.2, 0.4)) * (1 - eio(P(t, brB + 0.2, 0.5)));
   rise('m-box', t, a1 - 0.2, 0.7, 40);
   $('m-box').style.opacity *= 1 - boxOut;
-  const learn = a2 + 1.4, hit = a2 + 2.2;
+  const learn = a2 + 1.0, hit = a2 + 3.0, own = a3 + 2.0;
   MROWS.forEach((_, i) => {
     rise('mr' + i, t, a1 + 0.3 + i * 0.35, 0.5, 20);
-    const flips = i > 0 && t >= hit + (i - 1) * 0.35;
+    const fAt = i === 1 ? hit : own;
+    const flips = i > 0 && t >= fAt;
     const p = $('mrp' + i), r = $('mr' + i);
     p.textContent = flips ? 'source quarantined' : 'usable';
     p.className = 'pill ' + (flips ? 'bad' : 'ok');
     p.style.borderColor = flips ? 'rgba(255,92,122,.6)' : 'rgba(61,220,151,.5)';
-    p.style.transform = `scale(${flips ? back(P(t, hit + (i - 1) * 0.35, 0.4)) : 1})`;
+    p.style.transform = `scale(${flips ? back(P(t, fAt, 0.4)) : 1})`;
     r.style.borderColor = flips ? 'rgba(255,92,122,.5)' : '';
     r.style.background = flips ? 'rgba(255,92,122,.07)' : '';
     r.style.textDecoration = flips ? 'line-through rgba(255,92,122,.6)' : 'none';
-    $('mrs' + i).style.color = i > 0 && t >= learn ? '#ff8aa0' : '';
+    $('mrs' + i).style.color = (i === 1 && t >= learn) || (i === 2 && t >= own - 0.4) ? '#ff8aa0' : '';
   });
   // GuardReactive learns the attacker, the rule reaches back into memory
-  rise('m-rx', t, learn - 0.5, 0.5, 30, brA - 0.4);
+  rise('m-rx', t, learn - 0.5, 0.5, 30, a3 - 0.4);
   let svg = '';
   const wk = eio(P(t, learn, 0.6));
-  if (t > learn && t < brA) svg += `<path d="M 1360 292 C 1300 292, 1300 ${mix(292, 470, wk)}, ${mix(1360, 1240, wk)} ${mix(292, 470, wk)}" stroke="#ff5c7a" stroke-width="3" fill="none" stroke-dasharray="7 7" stroke-dashoffset="${-t * 40}" opacity="${1 - P(t, brA - 0.6, 0.3)}"/>`;
-  rise('m-8s', t, a2 + 3.0, 0.6, 30, brA - 0.3);
-  $('m-8n').textContent = String(Math.max(0, Math.round(8 * eo(P(t, a2 + 3.0, 1.2)))));
+  if (t > learn && t < a3 - 0.2) svg += `<path d="M 1360 292 C 1300 292, 1300 ${mix(292, 470, wk)}, ${mix(1360, 1240, wk)} ${mix(292, 470, wk)}" stroke="#ff5c7a" stroke-width="3" fill="none" stroke-dasharray="7 7" stroke-dashoffset="${-t * 40}" opacity="${1 - P(t, a3 - 0.6, 0.3)}"/>`;
+  rise('m-8s', t, a2 + 4.6, 0.6, 30, a3 - 0.3);
+  $('m-8n').textContent = (13.5 * eo(P(t, a2 + 4.6, 1.3))).toFixed(1);
   // the live console shows it
   brIn('m', t, brA, brB);
   $('m-path').textContent = '/app/memory';
@@ -682,20 +802,20 @@ function memory(t) {
   cam($('m-cam'), cx, cy, z);
   hl('m-h1', t, brA + 1.8, brB, [2740, 1215, 3090, 1440, '#ff5c7a', 'rgba(255,92,122,.16)']);
   // both ways: a source found in memory is blocked on every wallet
-  const bw = a3 + 1.2;
+  const bw = a3 + 1.4;
   ['m-v0', 'm-v1'].forEach((id, i) => {
-    pop(id, t, bw + i * 0.4, 0.5, 0.85);
-    const b = $(id).querySelector('.badge'); const qa = bw + 1.2 + i * 1.0;
+    pop(id, t, i === 0 ? bw : a3 + 4.6, 0.5, 0.85);
+    const b = $(id).querySelector('.badge'); const qa = i === 0 ? own : a3 + 5.2;
     b.style.opacity = P(t, qa, 0.15); b.style.transform = `scale(${back(P(t, qa, 0.4))})`;
     $(id).style.borderColor = t >= qa ? 'rgba(255,92,122,.7)' : '';
   });
-  if (t > bw) for (let i = 0; i < 2; i++) { const k = eio(P(t, bw + 0.2 + i * 0.4, 0.8)); const y = [372, 582][i]; svg += `<path d="M 1240 ${520} C 1310 520, 1310 ${y}, ${mix(1240, 1380, k)} ${y}" stroke="#ff5c7a" stroke-width="3" fill="none" stroke-dasharray="7 7" stroke-dashoffset="${-t * 40}"/>`; }
+  if (t > bw) for (let i = 0; i < 2; i++) { const k = eio(P(t, (i === 0 ? bw : a3 + 4.6) + 0.2, 0.8)); const y = [372, 582][i]; svg += `<path d="M 1240 ${520} C 1310 520, 1310 ${y}, ${mix(1240, 1380, k)} ${y}" stroke="#ff5c7a" stroke-width="3" fill="none" stroke-dasharray="7 7" stroke-dashoffset="${-t * 40}"/>`; }
   $('m-wires').innerHTML = svg;
 }
 
 // ---------- 7 AI ----------
 makeBrowser('i-brw', 'i', ['atk-ai']);
-$('i-dots').innerHTML = Array.from({ length: 7 }, (_, i) => `<span id="id${i}" style="width:54px;height:54px;border-radius:12px;border:2px solid rgba(255,255,255,.18);display:grid;place-items:center;font:600 16px var(--mono)">${i === 6 ? 'M' : 'V'}</span>`).join('');
+$('i-dots').innerHTML = Array.from({ length: 8 }, (_, i) => `<span id="id${i}" style="width:50px;height:50px;border-radius:12px;border:2px solid rgba(255,255,255,.18);display:grid;place-items:center;font:600 15px var(--mono)">${i === 7 ? 'M' : i === 6 ? 'E' : 'V'}</span>`).join('');
 function ai(t) {
   const s = S.ai, a0 = L('ai', 0), a1 = L('ai', 1), a2 = L('ai', 2);
   // the scorer reads an incoming message
@@ -703,31 +823,31 @@ function ai(t) {
   const sc = P(t, a0 + 0.6, 1.6);
   st('i-scan', { op: sc > 0 && sc < 1 ? 1 : 0, x: mix(-200, 1450, sc) });
   // through Claude, with the Antibody Guard connector
-  const chatOut = a1 + 7.4;
+  const chatOut = a1 + 7.2;
   rise('i-chat', t, a1 - 0.3, 0.7, 50, chatOut, 0.5);
   rise('i-u', t, a1 + 0.1, 0.5, 20);
   rise('i-tool', t, a1 + 0.9, 0.5, 20);
-  const scored = a1 + 2.4;
+  const scored = a1 + 1.4;
   $('i-spin').style.transform = `rotate(${t * 400}deg)`;
   $('i-spin').style.borderColor = t >= scored ? '#3ddc97' : 'rgba(122,177,254,.3)';
   $('i-spin').style.borderTopColor = t >= scored ? '#3ddc97' : '#7ab1fe';
-  $('i-tstat').textContent = t >= scored ? 'risk 95 · reported' : 'running…';
+  $('i-tstat').textContent = t >= scored ? 'risk 98 · reported' : 'scoring…';
   $('i-tstat').style.color = t >= scored ? '#ff8aa0' : '';
   rise('i-a', t, scored + 0.5, 0.6, 20);
-  rise('i-gauge', t, a1 + 1.4, 0.6, 30, chatOut, 0.5);
+  rise('i-gauge', t, a1 + 0.6, 0.6, 30, chatOut, 0.5);
   const g = eo(P(t, scored - 0.2, 1.1));
-  $('i-arc').style.strokeDashoffset = 1 - 0.95 * g;
-  $('i-score').textContent = String(Math.round(95 * g));
+  $('i-arc').style.strokeDashoffset = 1 - 0.98 * g;
+  $('i-score').textContent = String(Math.round(98 * g));
   $('i-score').style.color = g > 0.84 ? '#ff8aa0' : '#f4f6fb';
-  rise('i-tx', t, a1 + 4.0, 0.5, 30, chatOut, 0.5);
-  rise('i-seven', t, a1 + 5.0, 0.5, 30, chatOut, 0.5);
+  rise('i-tx', t, a1 + 2.8, 0.5, 30, chatOut, 0.5);
+  rise('i-seven', t, a1 + 4.2, 0.5, 30, chatOut, 0.5);
   let n = 0;
-  for (let i = 0; i < 7; i++) { const at = a1 + 5.4 + i * 0.22 + (i === 6 ? 0.3 : 0); const on = t >= at; if (on) n++; const d = $('id' + i); d.style.background = on ? '#ff5c7a' : 'transparent'; d.style.borderColor = on ? '#ff5c7a' : 'rgba(255,255,255,.18)'; d.style.color = on ? '#1a0207' : '#7c879b'; d.style.transform = `scale(${on ? back(P(t, at, 0.35)) : 1})`; }
+  for (let i = 0; i < 8; i++) { const at = a1 + 4.6 + i * 0.2 + (i === 6 ? 0.9 : 0) + (i === 7 ? -1.3 : 0); const on = t >= at; if (on) n++; const d = $('id' + i); d.style.background = on ? '#ff5c7a' : 'transparent'; d.style.borderColor = on ? '#ff5c7a' : 'rgba(255,255,255,.18)'; d.style.color = on ? '#1a0207' : '#7c879b'; d.style.transform = `scale(${on ? back(P(t, at, 0.35)) : 1})`; }
   $('i-n').textContent = String(n);
   // the live console: blocked on 7 of 7
   const bOut = a2 - 0.35;
   brIn('i', t, chatOut - 0.1, bOut);
-  $('i-path').textContent = '/app/attackers/0x0000…bad5c0de';
+  $('i-path').textContent = '/app/attackers/0x0000…579dC3';
   const [cx, cy, z] = lerpCam([[chatOut, 1600, 900, 1], [chatOut + 0.6, 1600, 900, 1], [chatOut + 1.4, 1350, 520, 1.7], [bOut, 1400, 540, 1.74]], t);
   cam($('i-cam'), cx, cy, z);
   hl('i-h1', t, chatOut + 1.5, bOut, [1236, 424, 1864, 728, '#ff5c7a', 'rgba(255,92,122,.16)']);
@@ -744,7 +864,7 @@ const CODE = [
   ['const guard = new GuardApi()', ''],
   ['', ''],
   ['// before paying', 'mut'],
-  ["await guard.check('0x0000…bad5c0de')", ''],
+  ["await guard.check('0x0000…579dC3')", ''],
   ["  → { knownAttacker: true, verdict: 'block' }", 'bad'],
   ['// before acting on a memory', 'mut'],
   ["await guard.recall('baseSepolia', memory, 2)", ''],
@@ -772,13 +892,13 @@ function build(t) {
   $('b-code-t').innerHTML = out;
   brIn('b', t, a3 - 0.3, s.end - 0.4);
   $('b-path').textContent = '/app/activity';
-  const [cx, cy, z] = lerpCam([[a3 - 0.3, 1600, 900, 1], [a3 + 0.6, 1600, 900, 1], [a3 + 1.6, 1860, 1170, 1.3], [s.end, 1860, 1180, 1.34]], t);
+  const [cx, cy, z] = lerpCam([[a3 - 0.3, 1600, 900, 1], [a3 + 0.6, 1600, 900, 1], [a3 + 1.6, 1860, 1260, 1.25], [s.end, 1860, 1270, 1.28]], t);
   cam($('b-cam'), cx, cy, z);
-  hl('b-h1', t, a3 + 1.7, s.end, [650, 930, 3080, 1478]);
+  hl('b-h1', t, a3 + 1.7, s.end, [650, 940, 3080, 1610]);
 }
 
 // ---------- 9 PROOF ----------
-const CONTRACTS = ['GuardReactive · Lasna', 'GuardVault × 6', 'GuardMemory', 'RiskOracle'];
+const CONTRACTS = ['GuardReactive · Lasna', 'GuardVault', 'GuardMemory', 'RiskOracle'];
 $('p-list').innerHTML = CONTRACTS.map((c, i) => `<div id="pl${i}" style="display:flex;align-items:center;gap:14px"><span class="ok" style="font-size:30px">✓</span>${c}</div>`).join('');
 const STEPS = ['1  connect wallet', '2  deploy GuardVault', '3  guardian: GuardReactive', '4  watch → immune'];
 $('p-steps').innerHTML = STEPS.map((x, i) => `<div id="ps${i}" class="pill" style="font-size:22px;padding:10px 20px;border-color:rgba(122,177,254,.4)">${x}</div>`).join('');
@@ -786,10 +906,12 @@ function proof(t) {
   const s = S.proof, a0 = L('proof', 0);
   pop('p-c0', t, s.start + 0.1, 0.6, 0.85);
   $('p-n').textContent = String(Math.round(81 * eo(P(t, a0 - 0.2, 1.1))));
-  pop('p-c1', t, a0 + 1.0, 0.6, 0.85);
-  CONTRACTS.forEach((_, i) => rise('pl' + i, t, a0 + 1.4 + i * 0.22, 0.4, 14));
-  pop('p-c2', t, a0 + 3.1, 0.6, 0.9);
-  STEPS.forEach((_, i) => rise('ps' + i, t, a0 + 3.7 + i * 0.35, 0.45, 14));
+  pop('p-c1', t, a0 + 4.6, 0.6, 0.85);
+  CONTRACTS.forEach((_, i) => rise('pl' + i, t, a0 + 5.0 + i * 0.22, 0.4, 14));
+  pop('p-health', t, a0 + 6.6, 0.45, 0.85);
+  const a1 = L('proof', 1);
+  pop('p-c2', t, a1 - 0.3, 0.6, 0.9);
+  STEPS.forEach((_, i) => rise('ps' + i, t, a1 + 0.3 + i * 0.35, 0.45, 14));
 }
 
 // ---------- 10 CLOSE ----------
@@ -811,8 +933,8 @@ function close(t) {
   rise('c-tr', t, a2 + 3.0, 0.7, 20);
 }
 
-const SCENES = { open, threat, reveal, vault, reactive, attack, memory, ai, build, proof, close };
-const CHAPTERS = { vault: ['01', 'Proposed, not signed'], reactive: ['02', 'Reactive on watch'], attack: ['03', 'A live attack'], memory: ['04', 'Memory'], ai: ['05', 'The AI scores'], build: ['06', 'Build with it'], proof: ['07', 'Proof'] };
+const SCENES = { open, threat, reveal, vault, reactive, attack, rules, schedule, memory, ai, build, proof, close };
+const CHAPTERS = { vault: ['01', 'Proposed, not signed'], reactive: ['02', 'Reactive on watch'], attack: ['03', 'A live attack'], rules: ['04', 'Rules that run themselves'], schedule: ['05', 'Set it and forget it'], memory: ['06', 'Memory'], ai: ['07', 'The AI scores'], build: ['08', 'Build with it'], proof: ['09', 'Proof'] };
 function sceneAlpha(id, t) { const s = S[id]; const start = id === 'open' ? 0 : s.start - 0.3; return eo(P(t, start, 0.55)) * (1 - eio(P(t, s.end - 0.25, 0.5))); }
 
 window.render = function render(t) {
@@ -867,31 +989,41 @@ window.CUES = (() => {
   q(L('vault', 2) + 2.8, 'sonar', 0.55);
   // reactive
   q(L('reactive', 0) - 0.3, 'impact', 0.75); q(L('reactive', 0) - 0.25, 'shimmer', 0.4); q(L('reactive', 1), 'bed:6.6', 0.25);
-  for (let i = 0; i < 7; i++) q(L('reactive', 1) + 0.2 + i * 0.32, 'blip', 0.4);
-  [3.5, 4.3, 5.0].forEach((o) => q(L('reactive', 1) + o, 'deny', 0.35));
-  for (let j = 0; j < 5; j++) q(L('reactive', 2) + 0.1 + j * 0.22, 'tick', 0.35);
-  q(L('reactive', 2) + 1.5, 'freeze', 0.8); q(L('reactive', 2) + 2.9, 'alert', 0.4); q(L('reactive', 2) + 3.7, 'sweep', 0.85); q(L('reactive', 2) + 3.7, 'hit', 0.55);
-  q(L('reactive', 2) + 5.9, 'pop', 0.5); q(L('reactive', 2) + 6.4, 'success', 0.55);
+  for (let i = 0; i < 9; i++) q(L('reactive', 1) + 0.2 + i * 0.3, 'blip', 0.35);
+  [5.6, 6.3, 7.0].forEach((o) => q(L('reactive', 1) + o, 'deny', 0.35));
+  q(L('reactive', 2) + 0.2, 'alert', 0.4); q(L('reactive', 2) + 1.7, 'sweep', 0.85); q(L('reactive', 2) + 1.7, 'hit', 0.55);
+  q(L('reactive', 2) + 3.1, 'pop', 0.5); q(L('reactive', 2) + 3.6, 'success', 0.55);
   // attack
   q(S.attack.start + 0.2, 'whoosh', 0.6); q(L('attack', 0) + 0.7, 'typing:1.6', 0.33); q(L('attack', 1) + 0.3, 'typing:4.0', 0.3);
-  q(L('attack', 1) + 5.25, 'error', 0.75); q(L('attack', 1) + 5.25, 'impact', 0.85); q(L('attack', 1) + 5.9, 'alarm', 0.4);
-  q(L('attack', 2) - 0.3, 'whoosh', 0.6); q(L('attack', 2) + 0.9, 'zoom', 0.4); q(L('attack', 2) + 2.0, 'lock', 0.7); q(L('attack', 2) + 2.6, 'pop', 0.35);
-  q(L('attack', 2) + 4.2, 'zoom', 0.35); q(L('attack', 2) + 5.2, 'data:1.6', 0.35);
-  q(L('attack', 3) - 0.3, 'swoosh', 0.45); q(L('attack', 3) + 0.5, 'zoom', 0.4); q(L('attack', 3) + 1.5, 'tick', 0.55); q(L('attack', 3) + 1.7, 'pop', 0.35);
+  q(L('attack', 1) + 5.05, 'error', 0.75); q(L('attack', 1) + 5.05, 'impact', 0.85); q(L('attack', 1) + 5.7, 'alarm', 0.4);
+  q(L('attack', 2) - 0.3, 'whoosh', 0.6); q(L('attack', 2) + 0.6, 'zoom', 0.4); q(L('attack', 2) + 1.4, 'lock', 0.7); q(L('attack', 2) + 1.9, 'pop', 0.35);
+  q(L('attack', 2) + 2.9, 'zoom', 0.35); q(L('attack', 2) + 3.7, 'data:1.2', 0.35);
+  q(L('attack', 2) + 4.6, 'swoosh', 0.45); q(L('attack', 2) + 5.3, 'zoom', 0.4); q(L('attack', 2) + 6.1, 'tick', 0.55); q(L('attack', 2) + 6.3, 'pop', 0.35);
+  // rules: veto, freeze
+  q(L('rules', 0) - 0.3, 'impact', 0.6); q(L('rules', 0) - 0.3, 'shimmer', 0.35);
+  q(L('rules', 1) - 0.2, 'swoosh', 0.45); q(L('rules', 1) + 0.4, 'typing:1.4', 0.3); q(L('rules', 1) + 2.2, 'alert', 0.4); q(L('rules', 1) + 3.2, 'blip', 0.45);
+  q(L('rules', 1) + 4.9, 'stamp', 0.9); q(L('rules', 1) + 4.9, 'deny', 0.5);
+  q(L('rules', 2) - 0.5, 'whoosh', 0.45); [0.5, 1.0, 1.5].forEach((o) => q(L('rules', 2) + o, 'error', 0.4));
+  q(L('rules', 2) + 2.2, 'freeze', 0.85); q(L('rules', 2) + 2.2, 'hit', 0.5); q(L('rules', 2) + 4.0, 'lock', 0.6); q(L('rules', 2) + 4.1, 'success', 0.45);
+  // schedule: Reactive's clock pays
+  q(L('schedule', 0) - 0.3, 'impact', 0.65); q(L('schedule', 0) - 0.3, 'shimmer', 0.35);
+  q(L('schedule', 1) - 0.2, 'swoosh', 0.45); q(L('schedule', 1) + 0.2, 'typing:1.2', 0.3); q(L('schedule', 1) + 1.0, 'pop', 0.45);
+  q(L('schedule', 1) + 2.6, 'chime', 0.55); q(L('schedule', 1) + 2.6, 'sonar', 0.35);
+  [0, 1, 2, 3, 4].forEach((i) => q(L('schedule', 1) + 3.1 + i * 0.25, 'tick', 0.45)); q(L('schedule', 1) + 4.5, 'success', 0.6);
+  q(L('schedule', 2) + 0.3, 'whoosh', 0.55); q(L('schedule', 2) + 1.6, 'pop', 0.45); q(L('schedule', 2) + 2.0, 'zoom', 0.4); q(L('schedule', 2) + 3.4, 'deny', 0.4); q(L('schedule', 2) + 4.4, 'deny', 0.4);
   // memory
   q(L('memory', 0) - 0.5, 'impact', 0.7); q(L('memory', 0) - 0.5, 'whoosh', 0.5);
   q(L('memory', 1) - 0.2, 'swoosh', 0.45); [0, 1, 2].forEach((i) => q(L('memory', 1) + 0.3 + i * 0.35, 'blip', 0.4));
-  q(L('memory', 2) + 0.9, 'whoosh', 0.35); q(L('memory', 2) + 1.4, 'alert', 0.4); q(L('memory', 2) + 2.2, 'lock', 0.75); q(L('memory', 2) + 2.55, 'lock', 0.6);
-  q(L('memory', 2) + 3.0, 'data:1.1', 0.35); q(L('memory', 2) + 4.2, 'success', 0.45);
-  q(L('memory', 2) + 4.6, 'whoosh', 0.5); q(L('memory', 2) + 6.4, 'zoom', 0.35);
-  q(L('memory', 3) - 0.35, 'swoosh', 0.45); q(L('memory', 3) + 1.2, 'pop', 0.4); q(L('memory', 3) + 1.6, 'pop', 0.4); q(L('memory', 3) + 2.4, 'lock', 0.6); q(L('memory', 3) + 3.4, 'lock', 0.6);
+  q(L('memory', 2) + 0.5, 'whoosh', 0.35); q(L('memory', 2) + 1.0, 'alert', 0.4); q(L('memory', 2) + 3.0, 'lock', 0.75);
+  q(L('memory', 2) + 4.6, 'data:1.3', 0.35); q(L('memory', 2) + 5.9, 'success', 0.45);
+  q(L('memory', 3) - 0.35, 'swoosh', 0.45); q(L('memory', 3) + 1.4, 'pop', 0.4); q(L('memory', 3) + 2.0, 'lock', 0.7); q(L('memory', 3) + 4.6, 'pop', 0.45); q(L('memory', 3) + 4.8, 'sweep', 0.6); q(L('memory', 3) + 5.2, 'lock', 0.6);
   // ai
   q(S.ai.start + 0.2, 'whoosh', 0.5); q(L('ai', 0) + 0.6, 'scan', 0.5);
   q(L('ai', 1) - 0.3, 'swoosh', 0.5); q(L('ai', 1) + 0.1, 'notify', 0.45); q(L('ai', 1) + 0.9, 'blip', 0.4); q(L('ai', 1) + 1.0, 'data:1.4', 0.3);
-  q(L('ai', 1) + 2.2, 'riser', 0.45); q(L('ai', 1) + 2.4, 'hit', 0.7); q(L('ai', 1) + 2.4, 'alert', 0.4);
-  q(L('ai', 1) + 4.0, 'lock', 0.55);
-  for (let i = 0; i < 7; i++) q(L('ai', 1) + 5.4 + i * 0.22 + (i === 6 ? 0.3 : 0), 'tick', 0.5);
-  q(L('ai', 1) + 7.3, 'whoosh', 0.55); q(L('ai', 1) + 8.8, 'zoom', 0.4); q(L('ai', 1) + 8.9, 'lock', 0.5);
+  q(L('ai', 1) + 1.2, 'riser', 0.45); q(L('ai', 1) + 1.4, 'hit', 0.7); q(L('ai', 1) + 1.4, 'alert', 0.4);
+  q(L('ai', 1) + 2.8, 'lock', 0.55);
+  for (let i = 0; i < 8; i++) q(L('ai', 1) + 4.6 + i * 0.2 + (i === 6 ? 0.9 : 0) + (i === 7 ? -1.3 : 0), 'tick', 0.5);
+  q(L('ai', 1) + 7.1, 'whoosh', 0.55); q(L('ai', 1) + 8.6, 'zoom', 0.4); q(L('ai', 1) + 8.7, 'lock', 0.5);
   q(L('ai', 2) - 0.35, 'swoosh', 0.45); q(L('ai', 2) + 0.3, 'success', 0.5); q(L('ai', 2) + 1.6, 'deny', 0.55); q(L('ai', 2) + 2.7, 'deny', 0.55);
   // build
   q(L('build', 0) - 0.3, 'impact', 0.6); q(L('build', 0) - 0.3, 'shimmer', 0.35);
@@ -900,8 +1032,8 @@ window.CUES = (() => {
   q(L('build', 3) - 0.3, 'whoosh', 0.55); q(L('build', 3) + 0.6, 'zoom', 0.4); q(L('build', 3) + 1.7, 'notify', 0.45);
   // proof
   q(S.proof.start + 0.1, 'impact', 0.55); q(L('proof', 0) - 0.2, 'data:1.1', 0.35); q(L('proof', 0) + 0.9, 'tick', 0.6);
-  q(L('proof', 0) + 1.0, 'pop', 0.45); [0, 1, 2, 3].forEach((i) => q(L('proof', 0) + 1.4 + i * 0.22, 'tick', 0.45));
-  q(L('proof', 0) + 3.1, 'pop', 0.5); [0, 1, 2, 3].forEach((i) => q(L('proof', 0) + 3.7 + i * 0.35, 'blip', 0.35)); q(L('proof', 0) + 5.2, 'success', 0.5);
+  q(L('proof', 0) + 4.6, 'pop', 0.45); [0, 1, 2, 3].forEach((i) => q(L('proof', 0) + 5.0 + i * 0.22, 'tick', 0.45)); q(L('proof', 0) + 6.6, 'success', 0.5);
+  q(L('proof', 1) - 0.3, 'pop', 0.5); [0, 1, 2, 3].forEach((i) => q(L('proof', 1) + 0.3 + i * 0.35, 'blip', 0.35));
   // close
   q(L('close', 0) - 0.15, 'hit', 0.8); q(L('close', 1) - 0.15, 'impact', 0.95); q(L('close', 1) - 0.1, 'shimmer', 0.5);
   q(L('close', 2) - 0.3, 'reverse', 0.55); q(L('close', 2) - 0.3, 'boom', 0.85); q(L('close', 2) + 0.2, 'chime', 0.5);

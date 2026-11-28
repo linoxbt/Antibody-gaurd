@@ -10,7 +10,7 @@ for s in vo:
     t += s['lead']
     lines = []
     for i, l in enumerate(s['lines']):
-        caption = re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', l['text']).replace('Guard Reactive', 'GuardReactive').replace('ninety-five', '95').replace('Eighty-one', '81')
+        caption = re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', l['text']).replace('Guard Reactive', 'GuardReactive').replace('ninety-five', '95').replace('ninety-eight', '98').replace('Eighty-one', '81')
         lines.append({'text': caption, 'file': l['file'], 'start': round(t, 3), 'end': round(t + l['dur'], 3)})
         t += l['dur'] + (s.get('gap', GAP) if i < len(s['lines']) - 1 else 0)
     t += s['tail']

@@ -13,22 +13,22 @@
   "id": "threat",
   "lead": 0.8,
   "tail": 1.0,
+  "gap": 0.6,
   "lines": [
    "An invoice arrives. The supplier's bank details have changed. Pay the new address, today.",
    "The agent believes it. Remembers it. And pays.",
    "Persistent memory makes attacks persistent."
-  ],
-  "gap": 0.6
+  ]
  },
  {
   "id": "reveal",
   "lead": 2.6,
   "tail": 2.4,
+  "gap": 0.7,
   "lines": [
    "This is Antibody Guard.",
    "An immune system for AI agents, for their money and their memory, running on Reactive Network."
-  ],
-  "gap": 0.7
+  ]
  },
  {
   "id": "vault",
@@ -48,63 +48,86 @@
   "gap": 0.7,
   "lines": [
    "That something is Guard Reactive, a contract on Reactive Network.",
-   "It watches every vault, on every chain, and acts on its own. No server. No keeper. No human in the loop.",
-   "A burst of proposals freezes the vault. An attacker caught once is quarantined everywhere, and every new vault starts immune."
+   "It watches every vault and every memory, on Base and on Ethereum, and acts on its own. No server. No keeper. No human in the loop.",
+   "An attacker caught once is quarantined everywhere, and every new vault starts immune."
   ]
  },
  {
   "id": "attack",
   "lead": 1.4,
-  "tail": 2.2,
+  "tail": 2.0,
+  "gap": 0.7,
   "lines": [
-   "Here is a real attack, on public testnets.",
+   "Here is a live run, on public testnets.",
    "The agent tries to pay an address it has never seen, under the name of a trusted payee. The vault refuses.",
-   "About thirty seconds later, Reactive has quarantined that attacker on every watched vault, on Base and on Ethereum.",
-   "Each reaction lands in one to six seconds, from the attack to the callback."
-  ],
-  "gap": 0.7
+   "Guard Reactive quarantines that attacker on every watched contract, on both chains. Each reaction lands in one to four seconds."
+  ]
+ },
+ {
+  "id": "rules",
+  "lead": 1.0,
+  "tail": 1.6,
+  "gap": 0.7,
+  "lines": [
+   "The same contract enforces the rules nobody has time to watch.",
+   "When the owner tries to add a known attacker as a payee, the change is vetoed in one second, before its timelock ends.",
+   "Three refusals in ten minutes, and the vault freezes itself. Only the owner can unfreeze it."
+  ]
+ },
+ {
+  "id": "schedule",
+  "lead": 1.0,
+  "tail": 1.8,
+  "gap": 0.7,
+  "lines": [
+   "And it pays the bills.",
+   "Schedule a payment once. Reactive's own clock triggers it, and the vault still checks every rule.",
+   "In the live run, the payment landed in under two minutes, with no server running and no agent awake."
+  ]
  },
  {
   "id": "memory",
   "lead": 1.0,
   "tail": 2.0,
+  "gap": 0.7,
   "lines": [
    "Now, memory.",
    "Every memory the agent keeps carries its source.",
-   "When Reactive learns an attacker, everything that attacker planted becomes unusable at once. Retroactively. Eight seconds, live.",
-   "And it works both ways. A poisoned source found in memory is blocked on every wallet."
-  ],
-  "gap": 0.7
+   "When an attacker is caught, everything it planted becomes unusable at once. In the live run, about thirteen seconds after the email was sent.",
+   "And it works both ways. A poisoned source found in memory is blocked on every vault, on both chains, in fourteen seconds."
+  ]
  },
  {
   "id": "ai",
   "lead": 1.2,
-  "tail": 2.2,
+  "tail": 2.0,
+  "gap": 0.7,
   "lines": [
    "An AI risk scorer reads incoming messages.",
-   "This phishing email, sent through Claude, scored ninety-five. The report went on-chain, and the address was quarantined on all seven guarded contracts in under thirty seconds.",
+   "This phishing email scored ninety-eight. The report went on-chain, and the sender was quarantined on all eight contracts within thirty seconds.",
    "The model can only restrict. It never pays, and it never unfreezes."
-  ],
-  "gap": 0.7
+  ]
  },
  {
   "id": "build",
   "lead": 0.8,
   "tail": 1.8,
+  "gap": 0.7,
   "lines": [
    "Any agent can use it today.",
    "Add Antibody Guard to Claude as a connector. Install the SDK, or the MCP server, from npm. Or call the public API.",
    "Before paying, the agent asks: is this address an attacker? Before acting on a memory: can I trust it?",
    "And every call appears live, on the Activity page, next to what happened on-chain."
-  ],
-  "gap": 0.7
+  ]
  },
  {
   "id": "proof",
   "lead": 1.0,
   "tail": 1.8,
+  "gap": 0.6,
   "lines": [
-   "Eighty-one tests. Every contract's source verified. Deploy your own guarded vault from your wallet, in minutes."
+   "Eighty-one contract tests, plus live tests against the deployed contracts. Every source verified. Reactive's health check: every subscription active, zero reverts.",
+   "Deploy your own guarded vault from your wallet, in minutes."
   ]
  },
  {

@@ -280,12 +280,12 @@ def music_track():
     vt, _ = sf.read(f'{M}/Vertigo.wav', always_2d=True)
     out = np.zeros((N, 2))
     reveal = S['reveal']['start'] + 0.5  # the logo impact
+    mem = S['memory']['lines'][0]['start'] - 0.5  # "Now, memory."
     build = S['build']['lines'][0]['start'] - 0.3  # "Any agent can use it today."
 
     def place(src, v0, t0, t1, fin, fout, g=1.0):
         a, b = int(v0 * SR), int((v0 + t1 - t0) * SR)
         x = src[a:b].copy()
-        n = len(x)
         fi, fo = int(fin * SR), int(fout * SR)
         if fi: x[:fi] *= np.linspace(0, 1, fi)[:, None] ** 0.7
         if fo: x[-fo:] *= np.linspace(1, 0, fo)[:, None] ** 1.5
@@ -293,11 +293,13 @@ def music_track():
 
     # act 1: Silent Descent from the top, out under the reveal
     place(sd, 0.0, 0.0, reveal + 0.6, 1.5, 1.4, 1.0)
-    # act 2: Vertigo, its re-entry (52 s) on the logo impact, up to just before its own break (~176 s)
-    o1 = 52.0 - reveal
-    place(vt, reveal - 0.9 + o1, reveal - 0.9, build + 0.25, 0.9, 0.5, 0.82)
-    # act 3: Vertigo after the break (184 s) on "Any agent can use it today", into its natural fade at the close
-    place(vt, 184.0, build, DUR, 0.06, 4.5, 0.82)
+    # act 2: Vertigo, its re-entry (52 s) on the logo impact, up to "Now, memory." (before its own break at ~176 s)
+    place(vt, 52.0 - 0.9, reveal - 0.9, mem + 0.25, 0.9, 0.5, 0.82)
+    # act 3: Vertigo after its break (184 s), slammed in on "Now, memory."
+    place(vt, 184.0, mem, build + 0.25, 0.06, 0.5, 0.82)
+    # act 4: Silent Descent's last section from "Any agent can use it today", so its own ending is the film's end
+    sd_len = len(sd) / SR
+    place(sd, max(0.0, sd_len - (DUR - build) - 0.3), build, DUR, 0.06, 3.0, 1.0)
     return out
 
 
