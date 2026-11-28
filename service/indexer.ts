@@ -56,6 +56,8 @@ export class Indexer {
   readonly loops: Loop[] = [];
   state: any = {};
   private last: Partial<Record<NetworkName, bigint>> = {};
+  /** Time of the last block indexed on each chain: a loop is given up on only once its destination chain is indexed well past it. */
+  private lastTs: Partial<Record<NetworkName, number>> = {};
   private blockTs = new Map<string, number>();
   private txTo = new Map<string, string>();
   private pending: Loop[] = [];
@@ -134,6 +136,7 @@ export class Indexer {
         if (net === 'lasna' && d.name === 'Decision') this.onDecision(e);
       }
       this.last[net] = to;
+      this.lastTs[net] = await this.ts(net, to);
     }
     if (this.events.length > 2000) this.events.splice(0, this.events.length - 2000);
   }
@@ -175,7 +178,9 @@ export class Indexer {
       if (loop.callback.ts !== null) {
         loop.seconds = loop.origin.ts !== null && loop.rule !== 'ScheduledPayment' ? loop.callback.ts - loop.origin.ts : loop.callback.ts - loop.reactive.ts;
       }
-      const stale = Date.now() / 1000 - loop.reactive.ts > 1800;
+      // measured on the destination chain's indexed time, not the clock: after a restart Lasna catches up long
+      // before Base Sepolia (5 blocks a second), and a loop must not be dropped before its callback could be read
+      const stale = (this.lastTs[loop.destChain] ?? 0) - loop.reactive.ts > 1800;
       if ((loop.callback.tx && (loop.origin.ts !== null || !loop.origin.tx)) || stale) this.pending.splice(this.pending.indexOf(loop), 1);
     }
   }
