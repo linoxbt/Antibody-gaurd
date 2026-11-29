@@ -7,6 +7,8 @@ const srv = http.createServer((q, r) => { const f = path.join(V, decodeURICompon
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
   const errs = []; p.on('pageerror', (e) => errs.push(e.message));
   await p.addInitScript(`window.__TL = ${fs.readFileSync(path.join(V, 'timeline.json'), 'utf8')};`);
+  const anim = path.join(V, 'anim.json');  // a short cut: the animation's own timeline
+  if (fs.existsSync(anim)) await p.addInitScript(`window.__TLA = ${fs.readFileSync(anim, 'utf8')};`);
   await p.goto(`http://127.0.0.1:${srv.address().port}/stage.html`); await p.waitForFunction(() => window.READY); await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(500);
   for (const t of times) { await p.evaluate((t) => window.render(t), t); await p.screenshot({ path: `${OUT}/t${String(t.toFixed(1)).padStart(6, '0')}.png` }); }

@@ -10,6 +10,8 @@ const srv = http.createServer((q, r) => { const f = path.join(V, decodeURICompon
   const b = await chromium.launch({ args: ['--disable-gpu-vsync', '--force-color-profile=srgb'] });
   const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
   await p.addInitScript(`window.__TL = ${JSON.stringify(tl)};`);
+  const anim = path.join(V, 'anim.json');  // a short cut: the animation's own timeline
+  if (fs.existsSync(anim)) await p.addInitScript(`window.__TLA = ${fs.readFileSync(anim, 'utf8')};`);
   await p.goto(`http://127.0.0.1:${srv.address().port}/stage.html`); await p.waitForFunction(() => window.READY); await p.evaluate(() => document.fonts.ready);
   // warm every screenshot so no frame catches an image mid-decode
   await p.evaluate(() => Promise.all([...document.images].map((i) => i.decode().catch(() => {}))));

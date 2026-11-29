@@ -17,3 +17,6 @@ intro/assets
 intro/sfx
 intro/shots
 sfx
+short/shots
+short/sfx
+*.log

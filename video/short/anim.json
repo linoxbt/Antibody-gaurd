@@ -1,0 +1,331 @@
+{
+ "duration": 242.863,
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "open",
+   "start": 3.2,
+   "end": 18.306,
+   "lines": [
+    {
+     "text": "AI agents hold money now.",
+     "file": "/home/user/antibody-guard/video/vo/open_0.wav",
+     "start": 5.2,
+     "end": 6.738
+    },
+    {
+     "text": "They pay invoices. And they remember what they read.",
+     "file": "/home/user/antibody-guard/video/vo/open_1.wav",
+     "start": 7.238,
+     "end": 10.033
+    },
+    {
+     "text": "So one poisoned email can do two things at once: plant a lie in the agent's memory, and send its money to whoever wrote it.",
+     "file": "/home/user/antibody-guard/video/vo/open_2.wav",
+     "start": 10.533,
+     "end": 17.706
+    }
+   ]
+  },
+  {
+   "id": "threat",
+   "start": 18.306,
+   "end": 31.592,
+   "lines": [
+    {
+     "text": "An invoice arrives. The supplier's bank details have changed. Pay the new address, today.",
+     "file": "/home/user/antibody-guard/video/vo/threat_0.wav",
+     "start": 19.106,
+     "end": 24.128
+    },
+    {
+     "text": "The agent believes it. Remembers it. And pays.",
+     "file": "/home/user/antibody-guard/video/vo/threat_1.wav",
+     "start": 24.728,
+     "end": 27.364
+    },
+    {
+     "text": "Persistent memory makes attacks persistent.",
+     "file": "/home/user/antibody-guard/video/vo/threat_2.wav",
+     "start": 27.964,
+     "end": 30.592
+    }
+   ]
+  },
+  {
+   "id": "reveal",
+   "start": 31.592,
+   "end": 44.381,
+   "lines": [
+    {
+     "text": "This is Antibody Guard.",
+     "file": "/home/user/antibody-guard/video/vo/reveal_0.wav",
+     "start": 34.192,
+     "end": 35.572
+    },
+    {
+     "text": "An immune system for AI agents, for their money and their memory, running on Reactive Network.",
+     "file": "/home/user/antibody-guard/video/vo/reveal_1.wav",
+     "start": 36.272,
+     "end": 41.981
+    }
+   ]
+  },
+  {
+   "id": "vault",
+   "start": 44.381,
+   "end": 63.204,
+   "lines": [
+    {
+     "text": "The agent never signs a payment. It can only propose one.",
+     "file": "/home/user/antibody-guard/video/vo/vault_0.wav",
+     "start": 45.181,
+     "end": 48.599
+    },
+    {
+     "text": "A guarded vault checks every proposal on-chain: a registered payee, a matching label, a cap, a daily limit, no duplicates.",
+     "file": "/home/user/antibody-guard/video/vo/vault_1.wav",
+     "start": 49.299,
+     "end": 57.161
+    },
+    {
+     "text": "A refusal is not an error. It is an event. And something is listening.",
+     "file": "/home/user/antibody-guard/video/vo/vault_2.wav",
+     "start": 57.861,
+     "end": 62.004
+    }
+   ]
+  },
+  {
+   "id": "reactive",
+   "start": 63.204,
+   "end": 84.069,
+   "lines": [
+    {
+     "text": "That something is GuardReactive, a contract on Reactive Network.",
+     "file": "/home/user/antibody-guard/video/vo/reactive_0.wav",
+     "start": 64.004,
+     "end": 67.735
+    },
+    {
+     "text": "It watches every vault and every memory, on Base and on Ethereum, and acts on its own. No server. No keeper. No human in the loop.",
+     "file": "/home/user/antibody-guard/video/vo/reactive_1.wav",
+     "start": 68.435,
+     "end": 77.129
+    },
+    {
+     "text": "An attacker caught once is quarantined everywhere, and every new vault starts immune.",
+     "file": "/home/user/antibody-guard/video/vo/reactive_2.wav",
+     "start": 77.829,
+     "end": 82.469
+    }
+   ]
+  },
+  {
+   "id": "attack",
+   "start": 84.069,
+   "end": 105.812,
+   "lines": [
+    {
+     "text": "Here is a live run, on public testnets.",
+     "file": "/home/user/antibody-guard/video/vo/attack_0.wav",
+     "start": 85.469,
+     "end": 87.881
+    },
+    {
+     "text": "The agent tries to pay an address it has never seen, under the name of a trusted payee. The vault refuses.",
+     "file": "/home/user/antibody-guard/video/vo/attack_1.wav",
+     "start": 88.581,
+     "end": 95.05
+    },
+    {
+     "text": "GuardReactive quarantines that attacker on every watched contract, on both chains. Each reaction lands in one to four seconds.",
+     "file": "/home/user/antibody-guard/video/vo/attack_2.wav",
+     "start": 95.75,
+     "end": 103.812
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "start": 105.812,
+   "end": 126.048,
+   "lines": [
+    {
+     "text": "The same contract enforces the rules nobody has time to watch.",
+     "file": "/home/user/antibody-guard/video/vo/rules_0.wav",
+     "start": 106.812,
+     "end": 110.805
+    },
+    {
+     "text": "When the owner tries to add a known attacker as a payee, the change is vetoed in one second, before its timelock ends.",
+     "file": "/home/user/antibody-guard/video/vo/rules_1.wav",
+     "start": 111.505,
+     "end": 118.295
+    },
+    {
+     "text": "Three refusals in ten minutes, and the vault freezes itself. Only the owner can unfreeze it.",
+     "file": "/home/user/antibody-guard/video/vo/rules_2.wav",
+     "start": 118.995,
+     "end": 124.448
+    }
+   ]
+  },
+  {
+   "id": "schedule",
+   "start": 126.048,
+   "end": 142.751,
+   "lines": [
+    {
+     "text": "And it pays the bills.",
+     "file": "/home/user/antibody-guard/video/vo/schedule_0.wav",
+     "start": 127.048,
+     "end": 128.206
+    },
+    {
+     "text": "Schedule a payment once. Reactive's own clock triggers it, and the vault still checks every rule.",
+     "file": "/home/user/antibody-guard/video/vo/schedule_1.wav",
+     "start": 128.906,
+     "end": 134.337
+    },
+    {
+     "text": "In the live run, the payment landed in under two minutes, with no server running and no agent awake.",
+     "file": "/home/user/antibody-guard/video/vo/schedule_2.wav",
+     "start": 135.037,
+     "end": 140.951
+    }
+   ]
+  },
+  {
+   "id": "memory",
+   "start": 142.751,
+   "end": 167.257,
+   "lines": [
+    {
+     "text": "Now, memory.",
+     "file": "/home/user/antibody-guard/video/vo/memory_0.wav",
+     "start": 143.751,
+     "end": 144.544
+    },
+    {
+     "text": "Every memory the agent keeps carries its source.",
+     "file": "/home/user/antibody-guard/video/vo/memory_1.wav",
+     "start": 145.244,
+     "end": 147.813
+    },
+    {
+     "text": "When an attacker is caught, everything it planted becomes unusable at once. In the live run, about thirteen seconds after the email was sent.",
+     "file": "/home/user/antibody-guard/video/vo/memory_2.wav",
+     "start": 148.513,
+     "end": 156.941
+    },
+    {
+     "text": "And it works both ways. A poisoned source found in memory is blocked on every vault, on both chains, in fourteen seconds.",
+     "file": "/home/user/antibody-guard/video/vo/memory_3.wav",
+     "start": 157.641,
+     "end": 165.257
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "start": 167.257,
+   "end": 187.2,
+   "lines": [
+    {
+     "text": "An AI risk scorer reads incoming messages.",
+     "file": "/home/user/antibody-guard/video/vo/ai_0.wav",
+     "start": 168.457,
+     "end": 171.424
+    },
+    {
+     "text": "This phishing email scored 98. The report went on-chain, and the sender was quarantined on all eight contracts within thirty seconds.",
+     "file": "/home/user/antibody-guard/video/vo/ai_1.wav",
+     "start": 172.124,
+     "end": 180.416
+    },
+    {
+     "text": "The model can only restrict. It never pays, and it never unfreezes.",
+     "file": "/home/user/antibody-guard/video/vo/ai_2.wav",
+     "start": 181.116,
+     "end": 185.2
+    }
+   ]
+  },
+  {
+   "id": "build",
+   "start": 187.2,
+   "end": 213.096,
+   "lines": [
+    {
+     "text": "Any agent can use it today.",
+     "file": "/home/user/antibody-guard/video/vo/build_0.wav",
+     "start": 188.0,
+     "end": 189.579
+    },
+    {
+     "text": "Add Antibody Guard to Claude as a connector. Install the SDK, or the MCP server, from npm. Or call the public API.",
+     "file": "/home/user/antibody-guard/video/vo/build_1.wav",
+     "start": 190.279,
+     "end": 199.104
+    },
+    {
+     "text": "Before paying, the agent asks: is this address an attacker? Before acting on a memory: can I trust it?",
+     "file": "/home/user/antibody-guard/video/vo/build_2.wav",
+     "start": 199.804,
+     "end": 205.945
+    },
+    {
+     "text": "And every call appears live, on the Activity page, next to what happened on-chain.",
+     "file": "/home/user/antibody-guard/video/vo/build_3.wav",
+     "start": 206.645,
+     "end": 211.296
+    }
+   ]
+  },
+  {
+   "id": "proof",
+   "start": 213.096,
+   "end": 229.976,
+   "lines": [
+    {
+     "text": "81 contract tests, plus live tests against the deployed contracts. Every source verified. Reactive's health check: every subscription active, zero reverts.",
+     "file": "/home/user/antibody-guard/video/vo/proof_0.wav",
+     "start": 214.096,
+     "end": 224.521
+    },
+    {
+     "text": "Deploy your own guarded vault from your wallet, in minutes.",
+     "file": "/home/user/antibody-guard/video/vo/proof_1.wav",
+     "start": 225.121,
+     "end": 228.176
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "start": 229.976,
+   "end": 242.863,
+   "lines": [
+    {
+     "text": "Fooled once.",
+     "file": "/home/user/antibody-guard/video/vo/close_0.wav",
+     "start": 231.376,
+     "end": 232.202
+    },
+    {
+     "text": "Never twice.",
+     "file": "/home/user/antibody-guard/video/vo/close_1.wav",
+     "start": 233.202,
+     "end": 234.133
+    },
+    {
+     "text": "Antibody Guard. An immune system for AI agents.",
+     "file": "/home/user/antibody-guard/video/vo/close_2.wav",
+     "start": 235.133,
+     "end": 238.263
+    }
+   ]
+  }
+ ]
+}

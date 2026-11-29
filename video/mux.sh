@@ -9,7 +9,7 @@ J=$(ffmpeg -hide_banner -nostats -i mix.wav -af loudnorm=I=-14:TP=-1:LRA=11:prin
 g() { echo "$J" | python3 -c "import json,sys;print(json.load(sys.stdin)['$1'])"; }
 ffmpeg -loglevel error -y -i mix.wav -af "loudnorm=I=-14:TP=-1:LRA=11:measured_I=$(g input_i):measured_TP=$(g input_tp):measured_LRA=$(g input_lra):measured_thresh=$(g input_thresh):offset=$(g target_offset):linear=true,aresample=48000" -c:a pcm_s24le master.wav
 ffmpeg -loglevel error -y -i video.mp4 -i master.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -ar 48000 -shortest -movflags +faststart \
-  -metadata title="Antibody Guard — an immune system for AI agents (demo, v2)" \
+  -metadata title="${TITLE:-Antibody Guard — an immune system for AI agents (demo)}" \
   -metadata comment="Antibody Guard on Reactive Network. Voice: Kokoro-82M (af_heart). Music and sound effects: Mixkit (free license), with original sound design." "$OUT"
 # a lighter copy for the web and chat apps
 ffmpeg -loglevel error -y -i "$OUT" -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "${OUT%.mp4}-web.mp4"

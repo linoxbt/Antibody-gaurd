@@ -92,7 +92,7 @@ curl -fsSL https://antibody-guard-reactive.netlify.app/install.sh | bash
 - **Track:** Reactive Meets AI
 - **GitHub:** https://github.com/linoxbt/Antibody-gaurd
 - **Demo video:** https://antibody-guard-demo.netlify.app/antibody-guard-demo.mp4
-- **Demo length:** 4:03
+- **Demo length:** 2:46
 - **Also playable at:** https://antibody-guard-demo.netlify.app
 
 Fooled once. Never twice.

@@ -1,0 +1,134 @@
+[
+ {
+  "id": "open",
+  "lead": 1.6,
+  "tail": 0.5,
+  "gap": 0.45,
+  "lines": [
+   "AI agents hold money now.",
+   "They pay invoices, and they remember what they read.",
+   "One poisoned email can plant a lie in an agent's memory, and send its money to whoever wrote it."
+  ]
+ },
+ {
+  "id": "reveal",
+  "lead": 2.2,
+  "tail": 1.6,
+  "gap": 0.6,
+  "lines": [
+   "This is Antibody Guard.",
+   "An immune system for AI agents' money and memory, on Reactive Network."
+  ]
+ },
+ {
+  "id": "vault",
+  "lead": 0.6,
+  "tail": 0.8,
+  "gap": 0.5,
+  "lines": [
+   "The agent never signs a payment. It only proposes one.",
+   "A guarded vault checks every proposal on-chain: payee, label, cap, daily limit, duplicates.",
+   "A refusal is an event. And something is listening."
+  ]
+ },
+ {
+  "id": "reactive",
+  "lead": 0.6,
+  "tail": 1.1,
+  "gap": 0.5,
+  "lines": [
+   "Guard Reactive, a contract on Reactive Network.",
+   "It watches every vault and memory, on Base and Ethereum. No server. No keeper.",
+   "Caught once, an attacker is quarantined everywhere. New vaults start immune."
+  ]
+ },
+ {
+  "id": "attack",
+  "lead": 1.0,
+  "tail": 1.4,
+  "gap": 0.5,
+  "lines": [
+   "A live run, on public testnets.",
+   "The agent pays a stranger under a trusted payee's name. The vault refuses.",
+   "Reactive quarantines the attacker on every contract, on both chains, in one to four seconds."
+  ]
+ },
+ {
+  "id": "rules",
+  "lead": 0.7,
+  "tail": 1.1,
+  "gap": 0.5,
+  "lines": [
+   "It also enforces the rules nobody watches.",
+   "A payee change to a known attacker is vetoed in one second.",
+   "Three refusals in ten minutes, and the vault freezes itself."
+  ]
+ },
+ {
+  "id": "schedule",
+  "lead": 0.7,
+  "tail": 1.2,
+  "gap": 0.5,
+  "lines": [
+   "And it pays the bills.",
+   "Schedule once. Reactive's clock pays, through every vault rule.",
+   "Live: paid in under two minutes, with no server and no agent awake."
+  ]
+ },
+ {
+  "id": "memory",
+  "lead": 0.7,
+  "tail": 1.4,
+  "gap": 0.5,
+  "lines": [
+   "Now, memory.",
+   "Every memory carries its source.",
+   "When an attacker is caught, what it planted becomes unusable. Live: thirteen seconds.",
+   "And a poisoned source found in memory is blocked on every vault, in fourteen seconds."
+  ]
+ },
+ {
+  "id": "ai",
+  "lead": 0.8,
+  "tail": 1.4,
+  "gap": 0.5,
+  "lines": [
+   "An AI scorer reads incoming messages.",
+   "This phishing email scored ninety-eight. On-chain, then quarantined on all eight contracts in twenty-five seconds.",
+   "The model can only restrict. It never pays."
+  ]
+ },
+ {
+  "id": "build",
+  "lead": 0.6,
+  "tail": 1.2,
+  "gap": 0.5,
+  "lines": [
+   "Any agent can use it today.",
+   "A Claude connector, an SDK and an MCP server on npm, and a public API.",
+   "Before paying: is this an attacker? Before acting on a memory: can I trust it?",
+   "Every call shows up live, next to what happened on-chain."
+  ]
+ },
+ {
+  "id": "proof",
+  "lead": 0.7,
+  "tail": 1.2,
+  "gap": 0.5,
+  "lines": [
+   "Eighty-one contract tests and live tests. Every source verified.",
+   "Deploy your own guarded vault, in minutes."
+  ]
+ },
+ {
+  "id": "close",
+  "lead": 1.2,
+  "tail": 4.2,
+  "gap": 0.9,
+  "lines": [
+   "Fooled once.",
+   "Never twice.",
+   "Antibody Guard. An immune system for AI agents."
+  ]
+ }
+]
